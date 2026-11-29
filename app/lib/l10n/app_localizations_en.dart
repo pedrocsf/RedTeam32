@@ -9,19 +9,61 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'CERISE';
+  String get appTitle => 'RedTeam32';
 
   @override
-  String get welcome => 'Welcome';
+  String get settingsTooltip => 'Settings';
 
   @override
-  String get connect => 'Connect';
+  String get scanDevices => 'Scan devices';
 
   @override
-  String get disconnect => 'Disconnect';
+  String get scanningDevices => 'Scanning…';
 
   @override
-  String get connectionStatus => 'Connection Status';
+  String get devicesTitleScanning => 'Looking for devices';
+
+  @override
+  String get devicesSubtitleScanning => 'Checking the USB ports right now.';
+
+  @override
+  String get devicesTitleEmpty => 'No devices found';
+
+  @override
+  String get devicesSubtitleEmpty =>
+      'Connect the ESP32 with an OTG cable and scan again.';
+
+  @override
+  String get devicesTitleReady => 'Ready to connect';
+
+  @override
+  String get devicesSubtitleReady => 'Tap a device to open the console.';
+
+  @override
+  String get devicesTitleConnecting => 'Connecting';
+
+  @override
+  String get devicesSubtitleConnecting => 'Opening the serial port…';
+
+  @override
+  String get devicesTitleConnectFailed => 'Connection failed';
+
+  @override
+  String get devicesSubtitleConnectFailed =>
+      'Could not open the serial port. Try again.';
+
+  @override
+  String get devicesTitleScanFailed => 'Scan failed';
+
+  @override
+  String get devicesSubtitleScanFailed =>
+      'Something went wrong while listing devices.';
+
+  @override
+  String get unknownDevice => 'Device without a name';
+
+  @override
+  String get unknownManufacturer => 'Unknown manufacturer';
 
   @override
   String get connected => 'Connected';
@@ -30,149 +72,141 @@ class AppLocalizationsEn extends AppLocalizations {
   String get disconnected => 'Disconnected';
 
   @override
-  String get chat => 'Chat';
+  String get assistant => 'Assistant';
 
   @override
-  String get typeMessage => 'Type a message...';
+  String get typeCommand => 'Type a command';
 
   @override
   String get send => 'Send';
 
   @override
-  String get statusDisconnected => 'DISCONNECTED';
+  String get consoleEmptyHint =>
+      'Commands you send and the device output appear here.';
 
   @override
-  String get geminiApiKeyTitle => 'Gemini API Key';
+  String get backToDevices => 'Back to devices';
 
   @override
-  String get enterKeyHint => 'Enter your key here';
+  String get assistantTitle => 'Assistant';
 
   @override
-  String get confirm => 'Confirm';
+  String get close => 'Close';
 
   @override
-  String get apiKeyNeededStatus => 'API KEY NEEDED';
+  String get modeExplain => 'Explain';
 
   @override
-  String get scanning => 'SCANNING...';
+  String get modeBrief => 'Brief';
 
   @override
-  String get noDevices => 'NO DEVICES';
+  String get modeCommandOnly => 'Command only';
 
   @override
-  String get devicesFound => 'DEVICES FOUND';
+  String get assistantEmpty =>
+      'Ask about Marauder. The latest console lines are sent to Gemini along with your question.';
 
   @override
-  String get connecting => 'CONNECTING...';
+  String get assistantThinking => 'Thinking…';
 
   @override
-  String get connectionFailed => 'CONNECTION FAILED';
+  String get useCommand => 'Use command';
 
   @override
-  String get connectionEstablished => 'CONNECTION ESTABLISHED';
+  String get assistantFieldHint => 'Ask a question';
 
   @override
-  String get systemStatus => 'SYSTEM STATUS';
+  String get assistantNeedsApiKey =>
+      'To use the assistant, add your Gemini API key.';
 
   @override
-  String get unknownDevice => 'UNKNOWN DEVICE';
+  String get openSettings => 'Open settings';
 
   @override
-  String get unknownManufacturer => 'UNKNOWN MANUFACTURER';
+  String get settingsTitle => 'Settings';
 
   @override
-  String get configureApiKey => 'Configure API Key';
+  String get apiKeyLabel => 'Gemini API key';
 
   @override
-  String get aiAssistant => 'AI Assistant';
+  String get apiKeyHelper =>
+      'Only needed for the assistant. Stored on this device.';
 
   @override
-  String get availableDevices => 'AVAILABLE DEVICES';
+  String get apiKeyHint => 'Paste your key here';
 
   @override
-  String get apiKeyNeededMessage =>
-      'Gemini API key is required.\nRestart the app to enter it.';
+  String get save => 'Save key';
 
   @override
-  String get noDevicesFoundTitle => 'NO DEVICES FOUND';
+  String get remove => 'Remove';
 
   @override
-  String get connectDevicePrompt =>
-      'Connect a USB device and tap the scan button';
+  String get showApiKey => 'Show API key';
 
   @override
-  String get processing => 'Processing...';
+  String get hideApiKey => 'Hide API key';
 
   @override
-  String get noEspContext => 'No ESP32 context available';
+  String get apiKeySaved => 'API key saved.';
 
   @override
-  String recentContext(Object context, Object question) {
-    return 'Recent ESP32 chat context:\n$context\n\nUser question: $question';
+  String get apiKeyRemoved => 'API key removed.';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get languageSystem => 'Use device language';
+
+  @override
+  String get languagePortuguese => 'Português (Brasil)';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get aboutLabel => 'About';
+
+  @override
+  String get aboutText =>
+      'Open-source tool for mobile pentesting with ESP32 and firmwares like Marauder, created by researchers at CERISE-UFG.';
+
+  @override
+  String get responsibleUseLabel => 'Responsible use';
+
+  @override
+  String get responsibleUseText =>
+      'Use this tool only on networks and devices you own or have explicit permission to test.';
+
+  @override
+  String get failureSerialOpen => 'Could not open the serial port.';
+
+  @override
+  String get failureSerialWrite => 'Could not send the command.';
+
+  @override
+  String get failureConnectionLost => 'Connection to the device was lost.';
+
+  @override
+  String get failureMissingApiKey =>
+      'The Gemini API key is not configured yet.';
+
+  @override
+  String get failureInvalidApiKey =>
+      'The Gemini API key is invalid or expired.';
+
+  @override
+  String get failureNetwork =>
+      'No internet connection. Check your network and try again.';
+
+  @override
+  String failureAssistantApi(String message) {
+    return 'Gemini API error: $message';
   }
 
   @override
-  String userQuestion(Object question) {
-    return 'User question: $question';
-  }
-
-  @override
-  String get normalResponse => 'Normal Response';
-
-  @override
-  String get shortResponse => 'Short Response';
-
-  @override
-  String get commandOnly => 'Command Only';
-
-  @override
-  String connectionError(Object error) {
-    return 'CONNECTION ERROR: $error';
-  }
-
-  @override
-  String get mockResponse => 'ESP32 mock response.';
-
-  @override
-  String sendFailure(Object error) {
-    return 'SEND FAILURE: $error';
-  }
-
-  @override
-  String get typeCommand => 'Type a command...';
-
-  @override
-  String get aiDisabled => 'AI Assistant disabled (no API key)';
-
-  @override
-  String get openAiAssistant => 'Open AI Assistant';
-
-  @override
-  String get aboutApp => 'About App';
-
-  @override
-  String errorPrefix(Object error) {
-    return 'ERROR: $error';
-  }
-
-  @override
-  String get aiSystemPrompt =>
-      'You are an intelligent assistant specialized in pentesting using the ESP32 Marauder firmware. Your goal is to assist the user in operating the Marauder by suggesting appropriate commands and explaining their functions, always considering the context of the pentest being performed at the moment.\n\nIMPORTANT: Keep your answers CONCISE and DIRECT. Maximum of 3-4 sentences per answer, focusing on the essentials.';
-
-  @override
-  String geminiApiError(Object message) {
-    return 'Gemini API Error: $message';
-  }
-
-  @override
-  String get connectionErrorCheckInternet =>
-      'Connection error: Check your internet connection and try again.';
-
-  @override
-  String get geminiApiKeyInvalid => 'Error: Gemini API key invalid or expired.';
-
-  @override
-  String unexpectedError(Object message) {
+  String failureUnexpected(String message) {
     return 'Unexpected error: $message';
   }
 }

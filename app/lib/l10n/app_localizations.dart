@@ -101,302 +101,374 @@ abstract class AppLocalizations {
   /// The title of the application
   ///
   /// In en, this message translates to:
-  /// **'CERISE'**
+  /// **'RedTeam32'**
   String get appTitle;
 
-  /// Welcome message
+  /// Tooltip for the settings button
   ///
   /// In en, this message translates to:
-  /// **'Welcome'**
-  String get welcome;
+  /// **'Settings'**
+  String get settingsTooltip;
 
-  /// Connect button text
+  /// Button label that scans for USB serial devices
   ///
   /// In en, this message translates to:
-  /// **'Connect'**
-  String get connect;
+  /// **'Scan devices'**
+  String get scanDevices;
 
-  /// Disconnect button text
+  /// Button label shown while scanning for devices
   ///
   /// In en, this message translates to:
-  /// **'Disconnect'**
-  String get disconnect;
+  /// **'Scanning…'**
+  String get scanningDevices;
 
-  /// Label for connection status
+  /// Title shown while scanning for devices
   ///
   /// In en, this message translates to:
-  /// **'Connection Status'**
-  String get connectionStatus;
+  /// **'Looking for devices'**
+  String get devicesTitleScanning;
 
-  /// Status when connected
+  /// Subtitle shown while scanning for devices
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the USB ports right now.'**
+  String get devicesSubtitleScanning;
+
+  /// Title shown when no devices were found
+  ///
+  /// In en, this message translates to:
+  /// **'No devices found'**
+  String get devicesTitleEmpty;
+
+  /// Subtitle shown when no devices were found
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the ESP32 with an OTG cable and scan again.'**
+  String get devicesSubtitleEmpty;
+
+  /// Title shown when devices are available
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to connect'**
+  String get devicesTitleReady;
+
+  /// Subtitle shown when devices are available
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a device to open the console.'**
+  String get devicesSubtitleReady;
+
+  /// Title shown while connecting to a device
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting'**
+  String get devicesTitleConnecting;
+
+  /// Subtitle shown while connecting to a device
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the serial port…'**
+  String get devicesSubtitleConnecting;
+
+  /// Title shown when the connection failed
+  ///
+  /// In en, this message translates to:
+  /// **'Connection failed'**
+  String get devicesTitleConnectFailed;
+
+  /// Subtitle shown when the connection failed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the serial port. Try again.'**
+  String get devicesSubtitleConnectFailed;
+
+  /// Title shown when the device scan failed
+  ///
+  /// In en, this message translates to:
+  /// **'Scan failed'**
+  String get devicesTitleScanFailed;
+
+  /// Subtitle shown when the device scan failed
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while listing devices.'**
+  String get devicesSubtitleScanFailed;
+
+  /// Fallback name for a device without a product name
+  ///
+  /// In en, this message translates to:
+  /// **'Device without a name'**
+  String get unknownDevice;
+
+  /// Fallback manufacturer for a device without a manufacturer name
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown manufacturer'**
+  String get unknownManufacturer;
+
+  /// Connection state label when connected
   ///
   /// In en, this message translates to:
   /// **'Connected'**
   String get connected;
 
-  /// Status when disconnected
+  /// Connection state label when disconnected
   ///
   /// In en, this message translates to:
   /// **'Disconnected'**
   String get disconnected;
 
-  /// Chat screen title
+  /// Button label that opens the assistant sheet
   ///
   /// In en, this message translates to:
-  /// **'Chat'**
-  String get chat;
+  /// **'Assistant'**
+  String get assistant;
 
-  /// Placeholder text for message input
+  /// Placeholder for the console command input
   ///
   /// In en, this message translates to:
-  /// **'Type a message...'**
-  String get typeMessage;
+  /// **'Type a command'**
+  String get typeCommand;
 
-  /// Send button text
+  /// Tooltip for the send button
   ///
   /// In en, this message translates to:
   /// **'Send'**
   String get send;
 
-  /// No description provided for @statusDisconnected.
+  /// Hint shown in an empty console
   ///
   /// In en, this message translates to:
-  /// **'DISCONNECTED'**
-  String get statusDisconnected;
+  /// **'Commands you send and the device output appear here.'**
+  String get consoleEmptyHint;
 
-  /// No description provided for @geminiApiKeyTitle.
+  /// Button that returns to the devices screen after a connection loss
   ///
   /// In en, this message translates to:
-  /// **'Gemini API Key'**
-  String get geminiApiKeyTitle;
+  /// **'Back to devices'**
+  String get backToDevices;
 
-  /// No description provided for @enterKeyHint.
+  /// Title of the assistant sheet
   ///
   /// In en, this message translates to:
-  /// **'Enter your key here'**
-  String get enterKeyHint;
+  /// **'Assistant'**
+  String get assistantTitle;
 
-  /// No description provided for @confirm.
+  /// Tooltip for the close button
   ///
   /// In en, this message translates to:
-  /// **'Confirm'**
-  String get confirm;
+  /// **'Close'**
+  String get close;
 
-  /// No description provided for @apiKeyNeededStatus.
+  /// Assistant mode tab that explains a topic
   ///
   /// In en, this message translates to:
-  /// **'API KEY NEEDED'**
-  String get apiKeyNeededStatus;
+  /// **'Explain'**
+  String get modeExplain;
 
-  /// No description provided for @scanning.
+  /// Assistant mode tab that answers in at most two short sentences
   ///
   /// In en, this message translates to:
-  /// **'SCANNING...'**
-  String get scanning;
+  /// **'Brief'**
+  String get modeBrief;
 
-  /// No description provided for @noDevices.
+  /// Assistant mode tab that returns only a command
   ///
   /// In en, this message translates to:
-  /// **'NO DEVICES'**
-  String get noDevices;
+  /// **'Command only'**
+  String get modeCommandOnly;
 
-  /// No description provided for @devicesFound.
+  /// Empty state of the assistant conversation
   ///
   /// In en, this message translates to:
-  /// **'DEVICES FOUND'**
-  String get devicesFound;
+  /// **'Ask about Marauder. The latest console lines are sent to Gemini along with your question.'**
+  String get assistantEmpty;
 
-  /// No description provided for @connecting.
+  /// Shown while the assistant is generating a reply
   ///
   /// In en, this message translates to:
-  /// **'CONNECTING...'**
-  String get connecting;
+  /// **'Thinking…'**
+  String get assistantThinking;
 
-  /// No description provided for @connectionFailed.
+  /// Button that copies a suggested command into the console input
   ///
   /// In en, this message translates to:
-  /// **'CONNECTION FAILED'**
-  String get connectionFailed;
+  /// **'Use command'**
+  String get useCommand;
 
-  /// No description provided for @connectionEstablished.
+  /// Placeholder for the assistant question input
   ///
   /// In en, this message translates to:
-  /// **'CONNECTION ESTABLISHED'**
-  String get connectionEstablished;
+  /// **'Ask a question'**
+  String get assistantFieldHint;
 
-  /// No description provided for @systemStatus.
+  /// Shown when the assistant has no API key
   ///
   /// In en, this message translates to:
-  /// **'SYSTEM STATUS'**
-  String get systemStatus;
+  /// **'To use the assistant, add your Gemini API key.'**
+  String get assistantNeedsApiKey;
 
-  /// No description provided for @unknownDevice.
+  /// Button that opens the settings screen
   ///
   /// In en, this message translates to:
-  /// **'UNKNOWN DEVICE'**
-  String get unknownDevice;
+  /// **'Open settings'**
+  String get openSettings;
 
-  /// No description provided for @unknownManufacturer.
+  /// Title of the settings screen
   ///
   /// In en, this message translates to:
-  /// **'UNKNOWN MANUFACTURER'**
-  String get unknownManufacturer;
+  /// **'Settings'**
+  String get settingsTitle;
 
-  /// No description provided for @configureApiKey.
+  /// Label of the API key field
   ///
   /// In en, this message translates to:
-  /// **'Configure API Key'**
-  String get configureApiKey;
+  /// **'Gemini API key'**
+  String get apiKeyLabel;
 
-  /// No description provided for @aiAssistant.
+  /// Helper text under the API key field
   ///
   /// In en, this message translates to:
-  /// **'AI Assistant'**
-  String get aiAssistant;
+  /// **'Only needed for the assistant. Stored on this device.'**
+  String get apiKeyHelper;
 
-  /// No description provided for @availableDevices.
+  /// Placeholder of the API key field
   ///
   /// In en, this message translates to:
-  /// **'AVAILABLE DEVICES'**
-  String get availableDevices;
+  /// **'Paste your key here'**
+  String get apiKeyHint;
 
-  /// No description provided for @apiKeyNeededMessage.
+  /// Button that saves the API key
   ///
   /// In en, this message translates to:
-  /// **'Gemini API key is required.\nRestart the app to enter it.'**
-  String get apiKeyNeededMessage;
+  /// **'Save key'**
+  String get save;
 
-  /// No description provided for @noDevicesFoundTitle.
+  /// Button that removes the saved API key
   ///
   /// In en, this message translates to:
-  /// **'NO DEVICES FOUND'**
-  String get noDevicesFoundTitle;
+  /// **'Remove'**
+  String get remove;
 
-  /// No description provided for @connectDevicePrompt.
+  /// Tooltip that reveals the API key
   ///
   /// In en, this message translates to:
-  /// **'Connect a USB device and tap the scan button'**
-  String get connectDevicePrompt;
+  /// **'Show API key'**
+  String get showApiKey;
 
-  /// No description provided for @processing.
+  /// Tooltip that hides the API key
   ///
   /// In en, this message translates to:
-  /// **'Processing...'**
-  String get processing;
+  /// **'Hide API key'**
+  String get hideApiKey;
 
-  /// No description provided for @noEspContext.
+  /// Confirmation shown after saving the API key
   ///
   /// In en, this message translates to:
-  /// **'No ESP32 context available'**
-  String get noEspContext;
+  /// **'API key saved.'**
+  String get apiKeySaved;
 
-  /// No description provided for @recentContext.
+  /// Confirmation shown after removing the API key
   ///
   /// In en, this message translates to:
-  /// **'Recent ESP32 chat context:\n{context}\n\nUser question: {question}'**
-  String recentContext(Object context, Object question);
+  /// **'API key removed.'**
+  String get apiKeyRemoved;
 
-  /// No description provided for @userQuestion.
+  /// Label of the language section
   ///
   /// In en, this message translates to:
-  /// **'User question: {question}'**
-  String userQuestion(Object question);
+  /// **'Language'**
+  String get languageLabel;
 
-  /// No description provided for @normalResponse.
+  /// Language option that follows the device language
   ///
   /// In en, this message translates to:
-  /// **'Normal Response'**
-  String get normalResponse;
+  /// **'Use device language'**
+  String get languageSystem;
 
-  /// No description provided for @shortResponse.
+  /// Language option for Brazilian Portuguese
   ///
   /// In en, this message translates to:
-  /// **'Short Response'**
-  String get shortResponse;
+  /// **'Português (Brasil)'**
+  String get languagePortuguese;
 
-  /// No description provided for @commandOnly.
+  /// Language option for English
   ///
   /// In en, this message translates to:
-  /// **'Command Only'**
-  String get commandOnly;
+  /// **'English'**
+  String get languageEnglish;
 
-  /// No description provided for @connectionError.
+  /// Label of the about section
   ///
   /// In en, this message translates to:
-  /// **'CONNECTION ERROR: {error}'**
-  String connectionError(Object error);
+  /// **'About'**
+  String get aboutLabel;
 
-  /// No description provided for @mockResponse.
+  /// Short description of the application
   ///
   /// In en, this message translates to:
-  /// **'ESP32 mock response.'**
-  String get mockResponse;
+  /// **'Open-source tool for mobile pentesting with ESP32 and firmwares like Marauder, created by researchers at CERISE-UFG.'**
+  String get aboutText;
 
-  /// No description provided for @sendFailure.
+  /// Label of the responsible use section
   ///
   /// In en, this message translates to:
-  /// **'SEND FAILURE: {error}'**
-  String sendFailure(Object error);
+  /// **'Responsible use'**
+  String get responsibleUseLabel;
 
-  /// No description provided for @typeCommand.
+  /// Responsible use notice
   ///
   /// In en, this message translates to:
-  /// **'Type a command...'**
-  String get typeCommand;
+  /// **'Use this tool only on networks and devices you own or have explicit permission to test.'**
+  String get responsibleUseText;
 
-  /// No description provided for @aiDisabled.
+  /// Error text for a serial open failure
   ///
   /// In en, this message translates to:
-  /// **'AI Assistant disabled (no API key)'**
-  String get aiDisabled;
+  /// **'Could not open the serial port.'**
+  String get failureSerialOpen;
 
-  /// No description provided for @openAiAssistant.
+  /// Error text for a serial write failure
   ///
   /// In en, this message translates to:
-  /// **'Open AI Assistant'**
-  String get openAiAssistant;
+  /// **'Could not send the command.'**
+  String get failureSerialWrite;
 
-  /// No description provided for @aboutApp.
+  /// Error text when the serial connection is lost
   ///
   /// In en, this message translates to:
-  /// **'About App'**
-  String get aboutApp;
+  /// **'Connection to the device was lost.'**
+  String get failureConnectionLost;
 
-  /// No description provided for @errorPrefix.
+  /// Error text when the API key is missing
   ///
   /// In en, this message translates to:
-  /// **'ERROR: {error}'**
-  String errorPrefix(Object error);
+  /// **'The Gemini API key is not configured yet.'**
+  String get failureMissingApiKey;
 
-  /// No description provided for @aiSystemPrompt.
+  /// Error text when the API key is invalid
   ///
   /// In en, this message translates to:
-  /// **'You are an intelligent assistant specialized in pentesting using the ESP32 Marauder firmware. Your goal is to assist the user in operating the Marauder by suggesting appropriate commands and explaining their functions, always considering the context of the pentest being performed at the moment.\n\nIMPORTANT: Keep your answers CONCISE and DIRECT. Maximum of 3-4 sentences per answer, focusing on the essentials.'**
-  String get aiSystemPrompt;
+  /// **'The Gemini API key is invalid or expired.'**
+  String get failureInvalidApiKey;
 
-  /// No description provided for @geminiApiError.
+  /// Error text for a network failure
   ///
   /// In en, this message translates to:
-  /// **'Gemini API Error: {message}'**
-  String geminiApiError(Object message);
+  /// **'No internet connection. Check your network and try again.'**
+  String get failureNetwork;
 
-  /// No description provided for @connectionErrorCheckInternet.
+  /// Error text for an assistant API failure
   ///
   /// In en, this message translates to:
-  /// **'Connection error: Check your internet connection and try again.'**
-  String get connectionErrorCheckInternet;
+  /// **'Gemini API error: {message}'**
+  String failureAssistantApi(String message);
 
-  /// No description provided for @geminiApiKeyInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Error: Gemini API key invalid or expired.'**
-  String get geminiApiKeyInvalid;
-
-  /// No description provided for @unexpectedError.
+  /// Error text for an unexpected failure
   ///
   /// In en, this message translates to:
   /// **'Unexpected error: {message}'**
-  String unexpectedError(Object message);
+  String failureUnexpected(String message);
 }
 
 class _AppLocalizationsDelegate
