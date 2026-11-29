@@ -1,83 +1,261 @@
 {
   "@@locale": "en",
-  "appTitle": "CERISE",
+  "appTitle": "RedTeam32",
   "@appTitle": {
     "description": "The title of the application"
   },
-  "welcome": "Welcome",
-  "@welcome": {
-    "description": "Welcome message"
+  "settingsTooltip": "Settings",
+  "@settingsTooltip": {
+    "description": "Tooltip for the settings button"
   },
-  "connect": "Connect",
-  "@connect": {
-    "description": "Connect button text"
+  "scanDevices": "Scan devices",
+  "@scanDevices": {
+    "description": "Button label that scans for USB serial devices"
   },
-  "disconnect": "Disconnect",
-  "@disconnect": {
-    "description": "Disconnect button text"
+  "scanningDevices": "Scanning…",
+  "@scanningDevices": {
+    "description": "Button label shown while scanning for devices"
   },
-  "connectionStatus": "Connection Status",
-  "@connectionStatus": {
-    "description": "Label for connection status"
+  "devicesTitleScanning": "Looking for devices",
+  "@devicesTitleScanning": {
+    "description": "Title shown while scanning for devices"
+  },
+  "devicesSubtitleScanning": "Checking the USB ports right now.",
+  "@devicesSubtitleScanning": {
+    "description": "Subtitle shown while scanning for devices"
+  },
+  "devicesTitleEmpty": "No devices found",
+  "@devicesTitleEmpty": {
+    "description": "Title shown when no devices were found"
+  },
+  "devicesSubtitleEmpty": "Connect the ESP32 with an OTG cable and scan again.",
+  "@devicesSubtitleEmpty": {
+    "description": "Subtitle shown when no devices were found"
+  },
+  "devicesTitleReady": "Ready to connect",
+  "@devicesTitleReady": {
+    "description": "Title shown when devices are available"
+  },
+  "devicesSubtitleReady": "Tap a device to open the console.",
+  "@devicesSubtitleReady": {
+    "description": "Subtitle shown when devices are available"
+  },
+  "devicesTitleConnecting": "Connecting",
+  "@devicesTitleConnecting": {
+    "description": "Title shown while connecting to a device"
+  },
+  "devicesSubtitleConnecting": "Opening the serial port…",
+  "@devicesSubtitleConnecting": {
+    "description": "Subtitle shown while connecting to a device"
+  },
+  "devicesTitleConnectFailed": "Connection failed",
+  "@devicesTitleConnectFailed": {
+    "description": "Title shown when the connection failed"
+  },
+  "devicesSubtitleConnectFailed": "Could not open the serial port. Try again.",
+  "@devicesSubtitleConnectFailed": {
+    "description": "Subtitle shown when the connection failed"
+  },
+  "devicesTitleScanFailed": "Scan failed",
+  "@devicesTitleScanFailed": {
+    "description": "Title shown when the device scan failed"
+  },
+  "devicesSubtitleScanFailed": "Something went wrong while listing devices.",
+  "@devicesSubtitleScanFailed": {
+    "description": "Subtitle shown when the device scan failed"
+  },
+  "unknownDevice": "Device without a name",
+  "@unknownDevice": {
+    "description": "Fallback name for a device without a product name"
+  },
+  "unknownManufacturer": "Unknown manufacturer",
+  "@unknownManufacturer": {
+    "description": "Fallback manufacturer for a device without a manufacturer name"
   },
   "connected": "Connected",
   "@connected": {
-    "description": "Status when connected"
+    "description": "Connection state label when connected"
   },
   "disconnected": "Disconnected",
   "@disconnected": {
-    "description": "Status when disconnected"
+    "description": "Connection state label when disconnected"
   },
-  "chat": "Chat",
-  "@chat": {
-    "description": "Chat screen title"
+  "assistant": "Assistant",
+  "@assistant": {
+    "description": "Button label that opens the assistant sheet"
   },
-  "typeMessage": "Type a message...",
-  "@typeMessage": {
-    "description": "Placeholder text for message input"
+  "typeCommand": "Type a command",
+  "@typeCommand": {
+    "description": "Placeholder for the console command input"
   },
   "send": "Send",
   "@send": {
-    "description": "Send button text"
+    "description": "Tooltip for the send button"
   },
-  "statusDisconnected": "DISCONNECTED",
-  "geminiApiKeyTitle": "Gemini API Key",
-  "enterKeyHint": "Enter your key here",
-  "confirm": "Confirm",
-  "apiKeyNeededStatus": "API KEY NEEDED",
-  "scanning": "SCANNING...",
-  "noDevices": "NO DEVICES",
-  "devicesFound": "DEVICES FOUND",
-  "connecting": "CONNECTING...",
-  "connectionFailed": "CONNECTION FAILED",
-  "connectionEstablished": "CONNECTION ESTABLISHED",
-  "systemStatus": "SYSTEM STATUS",
-  "unknownDevice": "UNKNOWN DEVICE",
-  "unknownManufacturer": "UNKNOWN MANUFACTURER",
-  "configureApiKey": "Configure API Key",
-  "aiAssistant": "AI Assistant",
-  "availableDevices": "AVAILABLE DEVICES",
-  "apiKeyNeededMessage": "Gemini API key is required.\nRestart the app to enter it.",
-  "noDevicesFoundTitle": "NO DEVICES FOUND",
-  "connectDevicePrompt": "Connect a USB device and tap the scan button",
-  "processing": "Processing...",
-  "noEspContext": "No ESP32 context available",
-  "recentContext": "Recent ESP32 chat context:\n{context}\n\nUser question: {question}",
-  "userQuestion": "User question: {question}",
-  "normalResponse": "Normal Response",
-  "shortResponse": "Short Response",
-  "commandOnly": "Command Only",
-  "connectionError": "CONNECTION ERROR: {error}",
-  "mockResponse": "ESP32 mock response.",
-  "sendFailure": "SEND FAILURE: {error}",
-  "typeCommand": "Type a command...",
-  "aiDisabled": "AI Assistant disabled (no API key)",
-  "openAiAssistant": "Open AI Assistant",
-  "aboutApp": "About App",
-  "errorPrefix": "ERROR: {error}",
-  "aiSystemPrompt": "You are an intelligent assistant specialized in pentesting using the ESP32 Marauder firmware. Your goal is to assist the user in operating the Marauder by suggesting appropriate commands and explaining their functions, always considering the context of the pentest being performed at the moment.\n\nIMPORTANT: Keep your answers CONCISE and DIRECT. Maximum of 3-4 sentences per answer, focusing on the essentials.",
-  "geminiApiError": "Gemini API Error: {message}",
-  "connectionErrorCheckInternet": "Connection error: Check your internet connection and try again.",
-  "geminiApiKeyInvalid": "Error: Gemini API key invalid or expired.",
-  "unexpectedError": "Unexpected error: {message}"
+  "consoleEmptyHint": "Commands you send and the device output appear here.",
+  "@consoleEmptyHint": {
+    "description": "Hint shown in an empty console"
+  },
+  "backToDevices": "Back to devices",
+  "@backToDevices": {
+    "description": "Button that returns to the devices screen after a connection loss"
+  },
+  "assistantTitle": "Assistant",
+  "@assistantTitle": {
+    "description": "Title of the assistant sheet"
+  },
+  "close": "Close",
+  "@close": {
+    "description": "Tooltip for the close button"
+  },
+  "modeExplain": "Explain",
+  "@modeExplain": {
+    "description": "Assistant mode tab that explains a topic"
+  },
+  "modeBrief": "Brief",
+  "@modeBrief": {
+    "description": "Assistant mode tab that answers in at most two short sentences"
+  },
+  "modeCommandOnly": "Command only",
+  "@modeCommandOnly": {
+    "description": "Assistant mode tab that returns only a command"
+  },
+  "assistantEmpty": "Ask about Marauder. The latest console lines are sent to Gemini along with your question.",
+  "@assistantEmpty": {
+    "description": "Empty state of the assistant conversation"
+  },
+  "assistantThinking": "Thinking…",
+  "@assistantThinking": {
+    "description": "Shown while the assistant is generating a reply"
+  },
+  "useCommand": "Use command",
+  "@useCommand": {
+    "description": "Button that copies a suggested command into the console input"
+  },
+  "assistantFieldHint": "Ask a question",
+  "@assistantFieldHint": {
+    "description": "Placeholder for the assistant question input"
+  },
+  "assistantNeedsApiKey": "To use the assistant, add your Gemini API key.",
+  "@assistantNeedsApiKey": {
+    "description": "Shown when the assistant has no API key"
+  },
+  "openSettings": "Open settings",
+  "@openSettings": {
+    "description": "Button that opens the settings screen"
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Title of the settings screen"
+  },
+  "apiKeyLabel": "Gemini API key",
+  "@apiKeyLabel": {
+    "description": "Label of the API key field"
+  },
+  "apiKeyHelper": "Only needed for the assistant. Stored on this device.",
+  "@apiKeyHelper": {
+    "description": "Helper text under the API key field"
+  },
+  "apiKeyHint": "Paste your key here",
+  "@apiKeyHint": {
+    "description": "Placeholder of the API key field"
+  },
+  "save": "Save key",
+  "@save": {
+    "description": "Button that saves the API key"
+  },
+  "remove": "Remove",
+  "@remove": {
+    "description": "Button that removes the saved API key"
+  },
+  "showApiKey": "Show API key",
+  "@showApiKey": {
+    "description": "Tooltip that reveals the API key"
+  },
+  "hideApiKey": "Hide API key",
+  "@hideApiKey": {
+    "description": "Tooltip that hides the API key"
+  },
+  "apiKeySaved": "API key saved.",
+  "@apiKeySaved": {
+    "description": "Confirmation shown after saving the API key"
+  },
+  "apiKeyRemoved": "API key removed.",
+  "@apiKeyRemoved": {
+    "description": "Confirmation shown after removing the API key"
+  },
+  "languageLabel": "Language",
+  "@languageLabel": {
+    "description": "Label of the language section"
+  },
+  "languageSystem": "Use device language",
+  "@languageSystem": {
+    "description": "Language option that follows the device language"
+  },
+  "languagePortuguese": "Português (Brasil)",
+  "@languagePortuguese": {
+    "description": "Language option for Brazilian Portuguese"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Language option for English"
+  },
+  "aboutLabel": "About",
+  "@aboutLabel": {
+    "description": "Label of the about section"
+  },
+  "aboutText": "Open-source tool for mobile pentesting with ESP32 and firmwares like Marauder, created by researchers at CERISE-UFG.",
+  "@aboutText": {
+    "description": "Short description of the application"
+  },
+  "responsibleUseLabel": "Responsible use",
+  "@responsibleUseLabel": {
+    "description": "Label of the responsible use section"
+  },
+  "responsibleUseText": "Use this tool only on networks and devices you own or have explicit permission to test.",
+  "@responsibleUseText": {
+    "description": "Responsible use notice"
+  },
+  "failureSerialOpen": "Could not open the serial port.",
+  "@failureSerialOpen": {
+    "description": "Error text for a serial open failure"
+  },
+  "failureSerialWrite": "Could not send the command.",
+  "@failureSerialWrite": {
+    "description": "Error text for a serial write failure"
+  },
+  "failureConnectionLost": "Connection to the device was lost.",
+  "@failureConnectionLost": {
+    "description": "Error text when the serial connection is lost"
+  },
+  "failureMissingApiKey": "The Gemini API key is not configured yet.",
+  "@failureMissingApiKey": {
+    "description": "Error text when the API key is missing"
+  },
+  "failureInvalidApiKey": "The Gemini API key is invalid or expired.",
+  "@failureInvalidApiKey": {
+    "description": "Error text when the API key is invalid"
+  },
+  "failureNetwork": "No internet connection. Check your network and try again.",
+  "@failureNetwork": {
+    "description": "Error text for a network failure"
+  },
+  "failureAssistantApi": "Gemini API error: {message}",
+  "@failureAssistantApi": {
+    "description": "Error text for an assistant API failure",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "failureUnexpected": "Unexpected error: {message}",
+  "@failureUnexpected": {
+    "description": "Error text for an unexpected failure",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  }
 }
