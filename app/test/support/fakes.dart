@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:app/domain/entities/answer_report.dart';
 import 'package:app/domain/entities/app_failure.dart';
 import 'package:app/domain/entities/assistant_question.dart';
 import 'package:app/domain/entities/serial_device.dart';
 import 'package:app/domain/repositories/assistant_repository.dart';
+import 'package:app/domain/repositories/report_repository.dart';
 import 'package:app/domain/repositories/serial_repository.dart';
 import 'package:app/domain/repositories/settings_repository.dart';
 
@@ -120,6 +122,22 @@ class FakeAssistantRepository implements AssistantRepository {
   @override
   void resetConversation() {
     resetCalled = true;
+  }
+}
+
+class FakeReportRepository implements ReportRepository {
+  final List<AnswerReport> reports = [];
+  Object? error;
+
+  FakeReportRepository({this.error});
+
+  @override
+  Future<void> send(AnswerReport report) async {
+    final failure = error;
+    if (failure != null) {
+      throw failure;
+    }
+    reports.add(report);
   }
 }
 

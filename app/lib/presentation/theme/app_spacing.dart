@@ -22,4 +22,5 @@ abstract final class AppSpacing {
   static const double innerRadius = 8;
   static const double sendIconSize = 20;
   static const double checkIconSize = 20;
+  static const double reportIconSize = 18;
 }

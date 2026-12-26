@@ -15,6 +15,7 @@ extension AppFailureLocalization on AppFailure {
       NetworkFailure() => localizations.failureNetwork,
       AssistantApiFailure(:final detail) =>
         localizations.failureAssistantApi(detail),
+      ReportFailure() => localizations.failureReport,
       UnexpectedFailure(:final detail) =>
         localizations.failureUnexpected(detail),
     };

@@ -8,6 +8,7 @@ import 'package:app/presentation/controllers/settings_controller.dart';
 import 'package:app/presentation/theme/app_colors.dart';
 import 'package:app/presentation/theme/app_spacing.dart';
 import 'package:app/presentation/theme/app_typography.dart';
+import 'package:app/presentation/views/report_dialog.dart';
 import 'package:app/presentation/views/settings_view.dart';
 import 'package:app/presentation/widgets/failure_text.dart';
 import 'package:app/presentation/widgets/primary_button.dart';
@@ -65,6 +66,18 @@ class _AssistantSheetState extends State<AssistantSheet> {
     if (mounted) {
       setState(() {});
     }
+  }
+
+  Future<void> _openReport(AssistantMessage message) async {
+    await showDialog<void>(
+      context: context,
+      builder: (context) => ReportDialog(
+        onSubmit: (reason) => widget.assistantController.report(
+          message,
+          reason,
+        ),
+      ),
+    );
   }
 
   void _useCommand(String command) {
@@ -236,7 +249,9 @@ class _AssistantSheetState extends State<AssistantSheet> {
           child: _MessageView(
             message: message,
             localizations: localizations,
+            reported: controller.isReported(message),
             onUseCommand: _useCommand,
+            onReport: () => _openReport(message),
           ),
         );
       },
@@ -304,12 +319,16 @@ class _ModeTabs extends StatelessWidget {
 class _MessageView extends StatelessWidget {
   final AssistantMessage message;
   final AppLocalizations localizations;
+  final bool reported;
   final ValueChanged<String> onUseCommand;
+  final VoidCallback onReport;
 
   const _MessageView({
     required this.message,
     required this.localizations,
+    required this.reported,
     required this.onUseCommand,
+    required this.onReport,
   });
 
   @override
@@ -355,18 +374,68 @@ class _MessageView extends StatelessWidget {
                 ],
               ),
             ),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: () => onUseCommand(message.text),
-                child: Text(localizations.useCommand),
-              ),
+            Row(
+              children: [
+                _ReportAction(
+                  localizations: localizations,
+                  reported: reported,
+                  onReport: onReport,
+                ),
+                const SizedBox(width: AppSpacing.smallGap),
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: () => onUseCommand(message.text),
+                      child: Text(localizations.useCommand),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
       );
     }
-    return SelectableText(message.text, style: AppTypography.body);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SelectableText(message.text, style: AppTypography.body),
+        _ReportAction(
+          localizations: localizations,
+          reported: reported,
+          onReport: onReport,
+        ),
+      ],
+    );
+  }
+}
+
+class _ReportAction extends StatelessWidget {
+  final AppLocalizations localizations;
+  final bool reported;
+  final VoidCallback onReport;
+
+  const _ReportAction({
+    required this.localizations,
+    required this.reported,
+    required this.onReport,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (reported) {
+      return Text(localizations.reportSent, style: AppTypography.status);
+    }
+    return IconButton(
+      onPressed: onReport,
+      tooltip: localizations.reportTitle,
+      color: AppColors.textMuted,
+      icon: const Icon(
+        Icons.flag_outlined,
+        size: AppSpacing.reportIconSize,
+      ),
+    );
   }
 }
 

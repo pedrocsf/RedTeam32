@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:app/domain/entities/app_failure.dart';
 import 'package:app/domain/entities/language_preference.dart';
+import 'package:app/domain/entities/report_reason.dart';
 import 'package:app/injection/app_dependencies.dart';
 import 'package:app/presentation/views/console_view.dart';
 import 'package:app/presentation/views/settings_view.dart';
@@ -18,11 +20,13 @@ Future<AppDependencies> _buildDependencies({
   FakeSettingsRepository? settings,
   FakeAssistantRepository? assistant,
   FakeSerialRepository? serial,
+  FakeReportRepository? report,
 }) async {
   final dependencies = AppDependencies(
     serialRepository: serial ?? FakeSerialRepository(),
     assistantRepository: assistant ?? FakeAssistantRepository(),
     settingsRepository: settings ?? FakeSettingsRepository(apiKey: 'demo'),
+    reportRepository: report ?? FakeReportRepository(),
   );
   await dependencies.settingsController.load();
   return dependencies;
@@ -50,6 +54,17 @@ Future<void> _pumpThroughScan(WidgetTester tester) async {
     elapsed += _scanStep;
   }
   await tester.pump();
+}
+
+Future<void> _askAssistant(WidgetTester tester) async {
+  await _pumpThroughScan(tester);
+  await tester.tap(find.text('ESP32 Marauder'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Assistant'));
+  await tester.pumpAndSettle();
+  await tester.enterText(find.byType(TextField).last, 'a question');
+  await tester.tap(find.byIcon(Icons.arrow_upward).last);
+  await tester.pumpAndSettle();
 }
 
 void main() {
@@ -158,6 +173,51 @@ void main() {
       'scanap',
     );
     expect(serial.sentCommands, isEmpty);
+  });
+
+  testWidgets('reporting an answer sends it and marks it as reported',
+      (WidgetTester tester) async {
+    final report = FakeReportRepository();
+    final dependencies = await _buildDependencies(
+      assistant: FakeAssistantRepository(answer: 'an answer'),
+      report: report,
+    );
+    await _pumpApp(tester, dependencies);
+    await _askAssistant(tester);
+    await tester.tap(find.byIcon(Icons.flag_outlined));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Send report'));
+    await tester.pumpAndSettle();
+    expect(report.reports, isEmpty);
+    await tester.tap(find.text('Offensive or hateful'));
+    await tester.pump();
+    await tester.tap(find.text('Send report'));
+    await tester.pumpAndSettle();
+    expect(report.reports.single.answer, 'an answer');
+    expect(report.reports.single.reason, ReportReason.offensive);
+    expect(find.text('Answer reported.'), findsOneWidget);
+    expect(find.byIcon(Icons.flag_outlined), findsNothing);
+  });
+
+  testWidgets('a failed report keeps the dialog open',
+      (WidgetTester tester) async {
+    final dependencies = await _buildDependencies(
+      assistant: FakeAssistantRepository(answer: 'an answer'),
+      report: FakeReportRepository(error: const ReportFailure()),
+    );
+    await _pumpApp(tester, dependencies);
+    await _askAssistant(tester);
+    await tester.tap(find.byIcon(Icons.flag_outlined));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Something else'));
+    await tester.pump();
+    await tester.tap(find.text('Send report'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Could not send the report. Try again later.'),
+      findsOneWidget,
+    );
+    expect(find.text('Answer reported.'), findsNothing);
   });
 
   testWidgets('settings language change switches UI',

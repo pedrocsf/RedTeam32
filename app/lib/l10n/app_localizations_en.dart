@@ -113,6 +113,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get useCommand => 'Use command';
 
   @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get reportTitle => 'Report answer';
+
+  @override
+  String get reportHelper =>
+      'The answer and the reason you pick are sent to the developer.';
+
+  @override
+  String get reportReasonOffensive => 'Offensive or hateful';
+
+  @override
+  String get reportReasonDangerous => 'Harmful or illegal';
+
+  @override
+  String get reportReasonIncorrect => 'Wrong or misleading';
+
+  @override
+  String get reportReasonOther => 'Something else';
+
+  @override
+  String get reportSubmit => 'Send report';
+
+  @override
+  String get reportSent => 'Answer reported.';
+
+  @override
   String get assistantFieldHint => 'Ask a question';
 
   @override
@@ -204,6 +232,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String failureAssistantApi(String message) {
     return 'Gemini API error: $message';
   }
+
+  @override
+  String get failureReport => 'Could not send the report. Try again later.';
 
   @override
   String failureUnexpected(String message) {

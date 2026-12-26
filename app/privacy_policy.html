@@ -77,7 +77,7 @@
 <div class="container">
   <header>
     <h1>Política de Privacidade — RedTeam32</h1>
-    <div class="meta">Última atualização: 03 de julho de 2026</div>
+    <div class="meta">Última atualização: 26 de dezembro de 2026</div>
   </header>
 
   <p>
@@ -113,9 +113,19 @@
       As mensagens que você digita no assistente de IA, assim como as
       respostas retornadas pelo dispositivo ESP32 conectado, podem ser
       enviadas à API do Google Gemini para gerar respostas e sugestões de
-      comando. Essas mensagens não são armazenadas pelo desenvolvedor do
-      aplicativo nem enviadas a qualquer servidor próprio — o app não
-      possui backend.
+      comando. Essas mensagens não passam por servidores do desenvolvedor, exceto
+        quando você denuncia uma resposta, como descrito abaixo.
+    </p>
+  </div>
+  <div class="card">
+    <strong>Denúncia de respostas do assistente</strong>
+    <p>
+      Você pode denunciar uma resposta do assistente dentro do app. Ao
+      enviar a denúncia, o texto dessa resposta e o motivo escolhido são
+      enviados ao desenvolvedor, que os usa apenas para analisar o
+      problema. Sua pergunta, sua chave de API e o histórico do console não
+      são incluídos, mas a resposta pode citar trechos deles. Para pedir a
+      exclusão de uma denúncia, use o e-mail da seção "Contato".
     </p>
   </div>
   <div class="card">
@@ -149,6 +159,15 @@
     forneça sua chave de API pessoal.
   </p>
 
+  <p>
+    As denúncias são recebidas por um servidor hospedado na
+    <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel</a>
+    e encaminhadas a um canal privado do desenvolvedor no
+    <a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Discord</a>.
+    Como qualquer servidor web, a Vercel pode registrar dados técnicos da
+    conexão, como o endereço IP.
+  </p>
+
   <h2>5. Permissões do dispositivo</h2>
   <p>
     O aplicativo solicita permissão de acesso a dispositivos USB
@@ -158,7 +177,7 @@
 
   <h2>6. Armazenamento e segurança</h2>
   <p>
-    Os únicos dados persistidos pelo aplicativo (a chave de API do Gemini)
+    Os únicos dados persistidos pelo aplicativo (a chave de API do Gemini e o idioma escolhido)
     ficam salvos localmente no armazenamento privado do próprio
     dispositivo. Você pode remover esses dados a qualquer momento
     desinstalando o aplicativo ou limpando seus dados nas configurações do

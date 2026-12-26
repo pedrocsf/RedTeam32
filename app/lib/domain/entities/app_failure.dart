@@ -32,6 +32,10 @@ class AssistantApiFailure extends AppFailure {
   const AssistantApiFailure(this.detail);
 }
 
+class ReportFailure extends AppFailure {
+  const ReportFailure();
+}
+
 class UnexpectedFailure extends AppFailure {
   final String detail;
 

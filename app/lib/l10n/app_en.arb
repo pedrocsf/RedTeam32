@@ -132,6 +132,42 @@
   "@useCommand": {
     "description": "Button that copies a suggested command into the console input"
   },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Button that dismisses a dialog"
+  },
+  "reportTitle": "Report answer",
+  "@reportTitle": {
+    "description": "Title of the report dialog and tooltip of the report button"
+  },
+  "reportHelper": "The answer and the reason you pick are sent to the developer.",
+  "@reportHelper": {
+    "description": "Explains what is sent with a report"
+  },
+  "reportReasonOffensive": "Offensive or hateful",
+  "@reportReasonOffensive": {
+    "description": "Report reason for offensive content"
+  },
+  "reportReasonDangerous": "Harmful or illegal",
+  "@reportReasonDangerous": {
+    "description": "Report reason for harmful content"
+  },
+  "reportReasonIncorrect": "Wrong or misleading",
+  "@reportReasonIncorrect": {
+    "description": "Report reason for incorrect content"
+  },
+  "reportReasonOther": "Something else",
+  "@reportReasonOther": {
+    "description": "Report reason for anything else"
+  },
+  "reportSubmit": "Send report",
+  "@reportSubmit": {
+    "description": "Button that sends the report"
+  },
+  "reportSent": "Answer reported.",
+  "@reportSent": {
+    "description": "Shown under an answer after it was reported"
+  },
   "assistantFieldHint": "Ask a question",
   "@assistantFieldHint": {
     "description": "Placeholder for the assistant question input"
@@ -248,6 +284,10 @@
         "type": "String"
       }
     }
+  },
+  "failureReport": "Could not send the report. Try again later.",
+  "@failureReport": {
+    "description": "Error text when a report could not be sent"
   },
   "failureUnexpected": "Unexpected error: {message}",
   "@failureUnexpected": {

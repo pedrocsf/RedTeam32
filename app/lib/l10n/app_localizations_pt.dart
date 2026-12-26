@@ -114,6 +114,34 @@ class AppLocalizationsPt extends AppLocalizations {
   String get useCommand => 'Usar comando';
 
   @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get reportTitle => 'Denunciar resposta';
+
+  @override
+  String get reportHelper =>
+      'A resposta e o motivo escolhido são enviados ao desenvolvedor.';
+
+  @override
+  String get reportReasonOffensive => 'Ofensiva ou de ódio';
+
+  @override
+  String get reportReasonDangerous => 'Prejudicial ou ilegal';
+
+  @override
+  String get reportReasonIncorrect => 'Errada ou enganosa';
+
+  @override
+  String get reportReasonOther => 'Outro motivo';
+
+  @override
+  String get reportSubmit => 'Enviar denúncia';
+
+  @override
+  String get reportSent => 'Resposta denunciada.';
+
+  @override
   String get assistantFieldHint => 'Faça uma pergunta';
 
   @override
@@ -206,6 +234,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String failureAssistantApi(String message) {
     return 'Erro da API do Gemini: $message';
   }
+
+  @override
+  String get failureReport =>
+      'Não foi possível enviar a denúncia. Tente de novo mais tarde.';
 
   @override
   String failureUnexpected(String message) {

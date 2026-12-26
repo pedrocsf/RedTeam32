@@ -10,6 +10,7 @@ Future<void> main() async {
     serialRepository: FakeSerialRepository(),
     assistantRepository: FakeAssistantRepository(),
     settingsRepository: FakeSettingsRepository(apiKey: 'demo'),
+    reportRepository: FakeReportRepository(),
   );
   await dependencies.settingsController.load();
   runApp(RedTeamApp(dependencies: dependencies));

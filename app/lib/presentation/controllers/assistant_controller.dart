@@ -1,17 +1,22 @@
+import 'package:app/domain/entities/answer_report.dart';
 import 'package:app/domain/entities/app_failure.dart';
 import 'package:app/domain/entities/assistant_message.dart';
 import 'package:app/domain/entities/assistant_mode.dart';
 import 'package:app/domain/entities/assistant_question.dart';
 import 'package:app/domain/entities/console_entry.dart';
+import 'package:app/domain/entities/report_reason.dart';
 import 'package:app/domain/usecases/ask_assistant.dart';
+import 'package:app/domain/usecases/report_answer.dart';
 import 'package:app/domain/usecases/reset_assistant_conversation.dart';
 import 'package:flutter/foundation.dart';
 
 class AssistantController extends ChangeNotifier {
   final AskAssistant _askAssistant;
   final ResetAssistantConversation _resetAssistantConversation;
+  final ReportAnswer _reportAnswer;
 
   final List<AssistantMessage> _messages = [];
+  final Set<AssistantMessage> _reportedMessages = {};
   AssistantMode _mode = AssistantMode.explain;
   bool _isWaiting = false;
   AppFailure? _failure;
@@ -20,8 +25,10 @@ class AssistantController extends ChangeNotifier {
   AssistantController({
     required AskAssistant askAssistant,
     required ResetAssistantConversation resetAssistantConversation,
+    required ReportAnswer reportAnswer,
   })  : _askAssistant = askAssistant,
-        _resetAssistantConversation = resetAssistantConversation;
+        _resetAssistantConversation = resetAssistantConversation,
+        _reportAnswer = reportAnswer;
 
   List<AssistantMessage> get messages =>
       List<AssistantMessage>.unmodifiable(_messages);
@@ -31,6 +38,9 @@ class AssistantController extends ChangeNotifier {
   bool get isWaiting => _isWaiting;
 
   AppFailure? get failure => _failure;
+
+  bool isReported(AssistantMessage message) =>
+      _reportedMessages.contains(message);
 
   void setMode(AssistantMode mode) {
     if (_mode == mode) {
@@ -77,6 +87,22 @@ class AssistantController extends ChangeNotifier {
       _isWaiting = false;
       notifyListeners();
     }
+  }
+
+  Future<AppFailure?> report(
+    AssistantMessage message,
+    ReportReason reason,
+  ) async {
+    try {
+      await _reportAnswer(AnswerReport(answer: message.text, reason: reason));
+    } on AppFailure catch (failure) {
+      return failure;
+    } catch (error) {
+      return UnexpectedFailure(error.toString());
+    }
+    _reportedMessages.add(message);
+    notifyListeners();
+    return null;
   }
 
   void clearFailure() {

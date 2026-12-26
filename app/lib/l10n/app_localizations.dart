@@ -296,6 +296,60 @@ abstract class AppLocalizations {
   /// **'Use command'**
   String get useCommand;
 
+  /// Button that dismisses a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// Title of the report dialog and tooltip of the report button
+  ///
+  /// In en, this message translates to:
+  /// **'Report answer'**
+  String get reportTitle;
+
+  /// Explains what is sent with a report
+  ///
+  /// In en, this message translates to:
+  /// **'The answer and the reason you pick are sent to the developer.'**
+  String get reportHelper;
+
+  /// Report reason for offensive content
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive or hateful'**
+  String get reportReasonOffensive;
+
+  /// Report reason for harmful content
+  ///
+  /// In en, this message translates to:
+  /// **'Harmful or illegal'**
+  String get reportReasonDangerous;
+
+  /// Report reason for incorrect content
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong or misleading'**
+  String get reportReasonIncorrect;
+
+  /// Report reason for anything else
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get reportReasonOther;
+
+  /// Button that sends the report
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get reportSubmit;
+
+  /// Shown under an answer after it was reported
+  ///
+  /// In en, this message translates to:
+  /// **'Answer reported.'**
+  String get reportSent;
+
   /// Placeholder for the assistant question input
   ///
   /// In en, this message translates to:
@@ -463,6 +517,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gemini API error: {message}'**
   String failureAssistantApi(String message);
+
+  /// Error text when a report could not be sent
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the report. Try again later.'**
+  String get failureReport;
 
   /// Error text for an unexpected failure
   ///

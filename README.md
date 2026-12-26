@@ -11,7 +11,7 @@
 [![Flutter](https://img.shields.io/badge/Flutter-Dart_3.9-02569b?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev/)
 [![Android](https://img.shields.io/badge/Android-USB_OTG-3ddc84?style=flat-square&logo=android&logoColor=white)](#quick-start)
 [![ESP32](https://img.shields.io/badge/ESP32-Marauder-e7352c?style=flat-square&logo=espressif&logoColor=white)](#usage)
-[![Gemini](https://img.shields.io/badge/Gemini-2.5_Flash-8e75b2?style=flat-square&logo=googlegemini&logoColor=white)](#the-ai-assistant)
+[![Gemini](https://img.shields.io/badge/Gemini-3.5_Flash--Lite-8e75b2?style=flat-square&logo=googlegemini&logoColor=white)](#the-ai-assistant)
 [![Languages](https://img.shields.io/badge/i18n-English_%7C_Portugu%C3%AAs-0f172a?style=flat-square)](#features)
 
 [Screenshots](#screenshots) · [Features](#features) · [Quick start](#quick-start) · [Usage](#usage) · [The AI assistant](#the-ai-assistant) · [Architecture](#architecture) · [Privacy](#privacy) · [Contributing](#contributing)
@@ -49,7 +49,8 @@ It was developed by researchers at the Wireless Intelligent Networks and Advance
 - **Local API key.** The Gemini key is optional, entered in Settings and stored on your device.
 - **Bilingual.** English and Brazilian Portuguese, following the device language or your choice in Settings. The assistant answers in the same language.
 - **Minimal dark interface.** One accent color, flat surfaces and monospace type for device data.
-- **No data collection.** See [Privacy](#privacy).
+- **Report an answer.** Flag an offensive or harmful assistant answer without leaving the app.
+- **No accounts, ads or trackers.** See [Privacy](#privacy).
 
 ## Quick start
 
@@ -79,7 +80,7 @@ flutter run -t test/support/main_demo.dart
 
 ### The AI assistant
 
-The assistant opens as a panel over the console and uses `gemini-2.5-flash`. It is primed as a pentest assistant for the ESP32 Marauder firmware and keeps answers short. Each question is sent along with the last five console lines, so it can reason about what the device just printed.
+The assistant opens as a panel over the console and uses `gemini-3.5-flash-lite`. It is primed as a pentest assistant for the ESP32 Marauder firmware and keeps answers short. Each question is sent along with the last five console lines, so it can reason about what the device just printed.
 
 | Mode | What you get |
 |---|---|
@@ -102,11 +103,11 @@ app/
       repositories/                repository contracts
       usecases/                    one class per action
     data/
-      repositories/                USB serial, Gemini and shared_preferences
+      repositories/                USB serial, Gemini, reports and shared_preferences
       prompts/                     assistant prompts in English and Portuguese
     presentation/
       controllers/                 ChangeNotifier controllers
-      views/                       devices, console, assistant and settings
+      views/                       devices, console, assistant, report and settings
       widgets/                     circuit trace, prompt field, console line
       theme/                       colors, spacing and typography
     l10n/                          English and Portuguese strings (ARB)
@@ -116,6 +117,7 @@ app/
     support/                       fakes and the demo entry point
   android/  ios/  linux/  ...      Flutter platform projects
   privacy_policy.html              privacy policy page
+api/report.js                      serverless function that receives reports
 index.html, vercel.json            static privacy page published on Vercel
 ```
 
@@ -126,7 +128,13 @@ index.html, vercel.json            static privacy page published on Vercel
 
 ## Privacy
 
-RedTeam32 does not collect, store, share or transmit personal data. Everything the app handles stays on your device, except what you send to the microcontroller or to the Gemini API. Asking the assistant a question also sends the last five console lines to Gemini. The Gemini API key is saved locally with `shared_preferences`. The full policy is in [`app/privacy_policy.html`](app/privacy_policy.html).
+RedTeam32 has no accounts, ads or trackers. Everything the app handles stays on your device, except what you send to the microcontroller, to the Gemini API or in a report. Reporting an answer sends its text and the reason you picked to the developer. Asking the assistant a question also sends the last five console lines to Gemini. The Gemini API key is saved locally with `shared_preferences`. The full policy is in [`app/privacy_policy.html`](app/privacy_policy.html).
+
+## Release build
+
+Create `app/android/key.properties` with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`, then run `flutter build appbundle` from `app/`. Relative `storeFile` paths start at `app/android/`. Without that file, release builds are signed with the debug key and Google Play rejects them.
+
+Reports are forwarded to a Discord webhook. Set its URL as `REPORT_WEBHOOK_URL` in the Vercel project.
 
 ## Contributing
 

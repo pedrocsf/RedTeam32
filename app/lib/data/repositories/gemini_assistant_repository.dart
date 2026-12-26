@@ -9,10 +9,7 @@ import 'package:app/domain/repositories/assistant_repository.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
 
 class GeminiAssistantRepository implements AssistantRepository {
-  static const String _modelName = 'gemini-2.5-flash';
-  static const double _temperature = 0.7;
-  static const int _topK = 40;
-  static const double _topP = 0.95;
+  static const String _modelName = 'gemini-3.5-flash-lite';
   static const int _maxResponseChars = 500;
   static const int _maxShortChars = 300;
   static const int _maxCommandChars = 100;
@@ -74,11 +71,6 @@ class GeminiAssistantRepository implements AssistantRepository {
     final model = GenerativeModel(
       model: _modelName,
       apiKey: apiKey,
-      generationConfig: GenerationConfig(
-        temperature: _temperature,
-        topK: _topK,
-        topP: _topP,
-      ),
       systemInstruction: Content.system(
         AssistantPrompts.systemPrompt(languageCode),
       ),
