@@ -308,10 +308,10 @@ abstract class AppLocalizations {
   /// **'Report answer'**
   String get reportTitle;
 
-  /// Explains what is sent with a report
+  /// Explains that the report is sent by email
   ///
   /// In en, this message translates to:
-  /// **'The answer and the reason you pick are sent to the developer.'**
+  /// **'Your email app opens with the answer filled in. Review it and send.'**
   String get reportHelper;
 
   /// Report reason for offensive content
@@ -338,17 +338,11 @@ abstract class AppLocalizations {
   /// **'Something else'**
   String get reportReasonOther;
 
-  /// Button that sends the report
+  /// Button that opens the email app with the report
   ///
   /// In en, this message translates to:
-  /// **'Send report'**
+  /// **'Open email'**
   String get reportSubmit;
-
-  /// Shown under an answer after it was reported
-  ///
-  /// In en, this message translates to:
-  /// **'Answer reported.'**
-  String get reportSent;
 
   /// Placeholder for the assistant question input
   ///
@@ -518,10 +512,10 @@ abstract class AppLocalizations {
   /// **'Gemini API error: {message}'**
   String failureAssistantApi(String message);
 
-  /// Error text when a report could not be sent
+  /// Error text when no email app could be opened
   ///
   /// In en, this message translates to:
-  /// **'Could not send the report. Try again later.'**
+  /// **'Could not open an email app. Write to pedroferreira.cybersec@gmail.com.'**
   String get failureReport;
 
   /// Error text for an unexpected failure

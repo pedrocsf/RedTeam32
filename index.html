@@ -132,19 +132,20 @@
         As mensagens que você digita no assistente de IA, assim como as
         respostas retornadas pelo dispositivo ESP32 conectado, podem ser
         enviadas à API do Google Gemini para gerar respostas e sugestões de
-        comando. Essas mensagens não passam por servidores do desenvolvedor, exceto
-        quando você denuncia uma resposta, como descrito abaixo.
+        comando. Essas mensagens não são armazenadas pelo desenvolvedor do
+        aplicativo nem enviadas a qualquer servidor próprio: o app não
+        possui backend.
       </p>
     </div>
     <div class="card">
       <strong>Denúncia de respostas do assistente</strong>
       <p>
-        Você pode denunciar uma resposta do assistente dentro do app. Ao
-        enviar a denúncia, o texto dessa resposta e o motivo escolhido são
-        enviados ao desenvolvedor, que os usa apenas para analisar o
-        problema. Sua pergunta, sua chave de API e o histórico do console não
-        são incluídos, mas a resposta pode citar trechos deles. Para pedir a
-        exclusão de uma denúncia, use o e-mail da seção "Contato".
+        Você pode denunciar uma resposta do assistente. O app abre o seu
+        aplicativo de e-mail com o texto da resposta e o motivo já
+        preenchidos, e nada é enviado sem a sua confirmação. Se você enviar,
+        o desenvolvedor recebe esse conteúdo e o seu endereço de e-mail, e os
+        usa apenas para analisar o problema. Para pedir a exclusão, use o
+        e-mail da seção "Contato".
       </p>
     </div>
     <div class="card">
@@ -159,7 +160,7 @@
 
     <h2>3. Dados que o aplicativo NÃO coleta</h2>
     <ul>
-      <li>Não coletamos nome, e-mail, telefone ou outros dados de identificação pessoal.</li>
+      <li>Não coletamos nome, e-mail, telefone ou outros dados de identificação pessoal, exceto o endereço de e-mail de quem envia uma denúncia.</li>
       <li>Não coletamos localização geográfica.</li>
       <li>Não utilizamos câmera, microfone ou contatos.</li>
       <li>Não utilizamos cookies, rastreadores ou ferramentas de analytics/publicidade.</li>
@@ -178,15 +179,6 @@
         API Gemini</a>.
       O uso do assistente de IA é opcional e requer que o próprio usuário
       forneça sua chave de API pessoal.
-    </p>
-
-    <p>
-      As denúncias são recebidas por um servidor hospedado na
-      <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel</a>
-      e encaminhadas a um canal privado do desenvolvedor no
-      <a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Discord</a>.
-      Como qualquer servidor web, a Vercel pode registrar dados técnicos da
-      conexão, como o endereço IP.
     </p>
 
     <h2>5. Permissões do dispositivo</h2>

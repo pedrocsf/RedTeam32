@@ -35,13 +35,12 @@
   "useCommand": "Usar comando",
   "cancel": "Cancelar",
   "reportTitle": "Denunciar resposta",
-  "reportHelper": "A resposta e o motivo escolhido são enviados ao desenvolvedor.",
+  "reportHelper": "Seu app de e-mail abre com a resposta preenchida. Revise e envie.",
   "reportReasonOffensive": "Ofensiva ou de ódio",
   "reportReasonDangerous": "Prejudicial ou ilegal",
   "reportReasonIncorrect": "Errada ou enganosa",
   "reportReasonOther": "Outro motivo",
-  "reportSubmit": "Enviar denúncia",
-  "reportSent": "Resposta denunciada.",
+  "reportSubmit": "Abrir e-mail",
   "assistantFieldHint": "Faça uma pergunta",
   "assistantNeedsApiKey": "Para usar o assistente, adicione sua chave da API do Gemini.",
   "openSettings": "Abrir ajustes",
@@ -70,6 +69,6 @@
   "failureInvalidApiKey": "A chave da API do Gemini é inválida ou expirou.",
   "failureNetwork": "Sem conexão com a internet. Verifique a rede e tente de novo.",
   "failureAssistantApi": "Erro da API do Gemini: {message}",
-  "failureReport": "Não foi possível enviar a denúncia. Tente de novo mais tarde.",
+  "failureReport": "Não foi possível abrir um app de e-mail. Escreva para pedroferreira.cybersec@gmail.com.",
   "failureUnexpected": "Erro inesperado: {message}"
 }

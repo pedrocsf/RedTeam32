@@ -16,7 +16,6 @@ class AssistantController extends ChangeNotifier {
   final ReportAnswer _reportAnswer;
 
   final List<AssistantMessage> _messages = [];
-  final Set<AssistantMessage> _reportedMessages = {};
   AssistantMode _mode = AssistantMode.explain;
   bool _isWaiting = false;
   AppFailure? _failure;
@@ -38,9 +37,6 @@ class AssistantController extends ChangeNotifier {
   bool get isWaiting => _isWaiting;
 
   AppFailure? get failure => _failure;
-
-  bool isReported(AssistantMessage message) =>
-      _reportedMessages.contains(message);
 
   void setMode(AssistantMode mode) {
     if (_mode == mode) {
@@ -95,14 +91,12 @@ class AssistantController extends ChangeNotifier {
   ) async {
     try {
       await _reportAnswer(AnswerReport(answer: message.text, reason: reason));
+      return null;
     } on AppFailure catch (failure) {
       return failure;
     } catch (error) {
       return UnexpectedFailure(error.toString());
     }
-    _reportedMessages.add(message);
-    notifyListeners();
-    return null;
   }
 
   void clearFailure() {

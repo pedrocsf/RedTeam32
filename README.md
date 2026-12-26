@@ -49,7 +49,7 @@ It was developed by researchers at the Wireless Intelligent Networks and Advance
 - **Local API key.** The Gemini key is optional, entered in Settings and stored on your device.
 - **Bilingual.** English and Brazilian Portuguese, following the device language or your choice in Settings. The assistant answers in the same language.
 - **Minimal dark interface.** One accent color, flat surfaces and monospace type for device data.
-- **Report an answer.** Flag an offensive or harmful assistant answer without leaving the app.
+- **Report an answer.** Flag an offensive or harmful assistant answer and send it to the developer by email.
 - **No accounts, ads or trackers.** See [Privacy](#privacy).
 
 ## Quick start
@@ -117,7 +117,6 @@ app/
     support/                       fakes and the demo entry point
   android/  ios/  linux/  ...      Flutter platform projects
   privacy_policy.html              privacy policy page
-api/report.js                      serverless function that receives reports
 index.html, vercel.json            static privacy page published on Vercel
 ```
 
@@ -128,13 +127,11 @@ index.html, vercel.json            static privacy page published on Vercel
 
 ## Privacy
 
-RedTeam32 has no accounts, ads or trackers. Everything the app handles stays on your device, except what you send to the microcontroller, to the Gemini API or in a report. Reporting an answer sends its text and the reason you picked to the developer. Asking the assistant a question also sends the last five console lines to Gemini. The Gemini API key is saved locally with `shared_preferences`. The full policy is in [`app/privacy_policy.html`](app/privacy_policy.html).
+RedTeam32 has no accounts, ads or trackers. Everything the app handles stays on your device, except what you send to the microcontroller, to the Gemini API or in a report. Reporting an answer opens your email app with its text and the reason you picked, and nothing is sent until you confirm. Asking the assistant a question also sends the last five console lines to Gemini. The Gemini API key is saved locally with `shared_preferences`. The full policy is in [`app/privacy_policy.html`](app/privacy_policy.html).
 
 ## Release build
 
 Create `app/android/key.properties` with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`, then run `flutter build appbundle` from `app/`. Relative `storeFile` paths start at `app/android/`. Without that file, release builds are signed with the debug key and Google Play rejects them.
-
-Reports are forwarded to a Discord webhook. Set its URL as `REPORT_WEBHOOK_URL` in the Vercel project.
 
 ## Contributing
 

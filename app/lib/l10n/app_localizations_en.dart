@@ -120,7 +120,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportHelper =>
-      'The answer and the reason you pick are sent to the developer.';
+      'Your email app opens with the answer filled in. Review it and send.';
 
   @override
   String get reportReasonOffensive => 'Offensive or hateful';
@@ -135,10 +135,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportReasonOther => 'Something else';
 
   @override
-  String get reportSubmit => 'Send report';
-
-  @override
-  String get reportSent => 'Answer reported.';
+  String get reportSubmit => 'Open email';
 
   @override
   String get assistantFieldHint => 'Ask a question';
@@ -234,7 +231,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get failureReport => 'Could not send the report. Try again later.';
+  String get failureReport => 'Could not open an email app. Write to pedroferreira.cybersec@gmail.com.';
 
   @override
   String failureUnexpected(String message) {

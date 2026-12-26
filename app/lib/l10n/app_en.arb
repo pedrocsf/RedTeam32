@@ -140,9 +140,9 @@
   "@reportTitle": {
     "description": "Title of the report dialog and tooltip of the report button"
   },
-  "reportHelper": "The answer and the reason you pick are sent to the developer.",
+  "reportHelper": "Your email app opens with the answer filled in. Review it and send.",
   "@reportHelper": {
-    "description": "Explains what is sent with a report"
+    "description": "Explains that the report is sent by email"
   },
   "reportReasonOffensive": "Offensive or hateful",
   "@reportReasonOffensive": {
@@ -160,13 +160,9 @@
   "@reportReasonOther": {
     "description": "Report reason for anything else"
   },
-  "reportSubmit": "Send report",
+  "reportSubmit": "Open email",
   "@reportSubmit": {
-    "description": "Button that sends the report"
-  },
-  "reportSent": "Answer reported.",
-  "@reportSent": {
-    "description": "Shown under an answer after it was reported"
+    "description": "Button that opens the email app with the report"
   },
   "assistantFieldHint": "Ask a question",
   "@assistantFieldHint": {
@@ -285,9 +281,9 @@
       }
     }
   },
-  "failureReport": "Could not send the report. Try again later.",
+  "failureReport": "Could not open an email app. Write to pedroferreira.cybersec@gmail.com.",
   "@failureReport": {
-    "description": "Error text when a report could not be sent"
+    "description": "Error text when no email app could be opened"
   },
   "failureUnexpected": "Unexpected error: {message}",
   "@failureUnexpected": {

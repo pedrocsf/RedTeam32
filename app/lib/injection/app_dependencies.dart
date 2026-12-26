@@ -1,5 +1,5 @@
+import 'package:app/data/repositories/email_report_repository.dart';
 import 'package:app/data/repositories/gemini_assistant_repository.dart';
-import 'package:app/data/repositories/http_report_repository.dart';
 import 'package:app/data/repositories/shared_preferences_settings_repository.dart';
 import 'package:app/data/repositories/usb_serial_repository.dart';
 import 'package:app/domain/entities/serial_device.dart';
@@ -51,7 +51,7 @@ class AppDependencies {
       serialRepository: UsbSerialRepository(),
       assistantRepository: GeminiAssistantRepository(),
       settingsRepository: SharedPreferencesSettingsRepository(),
-      reportRepository: HttpReportRepository(),
+      reportRepository: EmailReportRepository(),
     );
   }
 

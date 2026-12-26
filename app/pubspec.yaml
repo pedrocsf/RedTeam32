@@ -42,7 +42,7 @@ dependencies:
   
   # AI and external services
   google_generative_ai: ^0.4.7
-  http: ^1.2.0
+  url_launcher: ^6.3.0
   
   # Storage and configuration
   shared_preferences: ^2.1.1

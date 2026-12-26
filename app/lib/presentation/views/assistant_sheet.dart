@@ -249,7 +249,6 @@ class _AssistantSheetState extends State<AssistantSheet> {
           child: _MessageView(
             message: message,
             localizations: localizations,
-            reported: controller.isReported(message),
             onUseCommand: _useCommand,
             onReport: () => _openReport(message),
           ),
@@ -319,14 +318,12 @@ class _ModeTabs extends StatelessWidget {
 class _MessageView extends StatelessWidget {
   final AssistantMessage message;
   final AppLocalizations localizations;
-  final bool reported;
   final ValueChanged<String> onUseCommand;
   final VoidCallback onReport;
 
   const _MessageView({
     required this.message,
     required this.localizations,
-    required this.reported,
     required this.onUseCommand,
     required this.onReport,
   });
@@ -378,7 +375,6 @@ class _MessageView extends StatelessWidget {
               children: [
                 _ReportAction(
                   localizations: localizations,
-                  reported: reported,
                   onReport: onReport,
                 ),
                 const SizedBox(width: AppSpacing.smallGap),
@@ -403,7 +399,6 @@ class _MessageView extends StatelessWidget {
         SelectableText(message.text, style: AppTypography.body),
         _ReportAction(
           localizations: localizations,
-          reported: reported,
           onReport: onReport,
         ),
       ],
@@ -413,20 +408,15 @@ class _MessageView extends StatelessWidget {
 
 class _ReportAction extends StatelessWidget {
   final AppLocalizations localizations;
-  final bool reported;
   final VoidCallback onReport;
 
   const _ReportAction({
     required this.localizations,
-    required this.reported,
     required this.onReport,
   });
 
   @override
   Widget build(BuildContext context) {
-    if (reported) {
-      return Text(localizations.reportSent, style: AppTypography.status);
-    }
     return IconButton(
       onPressed: onReport,
       tooltip: localizations.reportTitle,

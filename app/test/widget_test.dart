@@ -6,6 +6,7 @@ import 'package:app/domain/entities/language_preference.dart';
 import 'package:app/domain/entities/report_reason.dart';
 import 'package:app/injection/app_dependencies.dart';
 import 'package:app/presentation/views/console_view.dart';
+import 'package:app/presentation/views/report_dialog.dart';
 import 'package:app/presentation/views/settings_view.dart';
 import 'package:app/red_team_app.dart';
 import 'package:flutter/material.dart';
@@ -175,7 +176,7 @@ void main() {
     expect(serial.sentCommands, isEmpty);
   });
 
-  testWidgets('reporting an answer sends it and marks it as reported',
+  testWidgets('reporting an answer opens the email and closes the dialog',
       (WidgetTester tester) async {
     final report = FakeReportRepository();
     final dependencies = await _buildDependencies(
@@ -186,17 +187,16 @@ void main() {
     await _askAssistant(tester);
     await tester.tap(find.byIcon(Icons.flag_outlined));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Send report'));
+    await tester.tap(find.text('Open email'));
     await tester.pumpAndSettle();
     expect(report.reports, isEmpty);
     await tester.tap(find.text('Offensive or hateful'));
     await tester.pump();
-    await tester.tap(find.text('Send report'));
+    await tester.tap(find.text('Open email'));
     await tester.pumpAndSettle();
     expect(report.reports.single.answer, 'an answer');
     expect(report.reports.single.reason, ReportReason.offensive);
-    expect(find.text('Answer reported.'), findsOneWidget);
-    expect(find.byIcon(Icons.flag_outlined), findsNothing);
+    expect(find.byType(ReportDialog), findsNothing);
   });
 
   testWidgets('a failed report keeps the dialog open',
@@ -211,13 +211,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Something else'));
     await tester.pump();
-    await tester.tap(find.text('Send report'));
+    await tester.tap(find.text('Open email'));
     await tester.pumpAndSettle();
+    expect(find.byType(ReportDialog), findsOneWidget);
     expect(
-      find.text('Could not send the report. Try again later.'),
+      find.text('Could not open an email app. Write to pedroferreira.cybersec@gmail.com.'),
       findsOneWidget,
     );
-    expect(find.text('Answer reported.'), findsNothing);
   });
 
   testWidgets('settings language change switches UI',

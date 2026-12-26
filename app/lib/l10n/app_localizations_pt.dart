@@ -121,7 +121,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get reportHelper =>
-      'A resposta e o motivo escolhido são enviados ao desenvolvedor.';
+      'Seu app de e-mail abre com a resposta preenchida. Revise e envie.';
 
   @override
   String get reportReasonOffensive => 'Ofensiva ou de ódio';
@@ -136,10 +136,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get reportReasonOther => 'Outro motivo';
 
   @override
-  String get reportSubmit => 'Enviar denúncia';
-
-  @override
-  String get reportSent => 'Resposta denunciada.';
+  String get reportSubmit => 'Abrir e-mail';
 
   @override
   String get assistantFieldHint => 'Faça uma pergunta';
@@ -237,7 +234,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get failureReport =>
-      'Não foi possível enviar a denúncia. Tente de novo mais tarde.';
+      'Não foi possível abrir um app de e-mail. Escreva para pedroferreira.cybersec@gmail.com.';
 
   @override
   String failureUnexpected(String message) {
